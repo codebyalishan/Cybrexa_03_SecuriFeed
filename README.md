@@ -2,7 +2,7 @@
 
 Cybrexa Cybersecurity Internship — Project 03/04
 
-**Live demo:** _add deployed URL here_
+**Live demo:** cybrexa-securifeed.netlify.app
 
 ## Modules
 
