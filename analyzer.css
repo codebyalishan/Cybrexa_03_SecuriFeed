@@ -1,0 +1,106 @@
+/* =========================================================
+   SecuriFeed — css/analyzer.css
+   ========================================================= */
+
+/* ── URL Input ────────────────────────────────────────── */
+.url-input-wrap { margin-bottom: 24px; }
+.url-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.url-row input {
+  flex: 1;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--f-m);
+  font-size: 15px;
+  padding: 13px 16px;
+  transition: border-color .15s;
+  min-width: 0;
+}
+.url-row input:focus { outline: none; border-color: var(--amber); }
+.url-row input::placeholder { color: var(--dim); font-size: 14px; }
+.input-hint { font-size: 12px; color: var(--dim); margin-top: 4px; }
+
+/* ── Results ──────────────────────────────────────────── */
+.results { margin-top: 0; }
+.results.hidden { display: none; }
+
+/* ── Verdict row ──────────────────────────────────────── */
+.verdict-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 720px) { .verdict-row { grid-template-columns: 1fr; } }
+
+/* Score card */
+.score-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.score-dial-wrap { margin: 8px 0 4px; }
+.score-dial { display: block; }
+.verdict-label {
+  font-family: var(--f-m); font-size: 13px; font-weight: 600;
+  letter-spacing: .08em; text-align: center;
+  transition: color .3s;
+}
+
+/* SSL card */
+.ssl-card { display: flex; flex-direction: column; gap: 14px; }
+.ssl-status { display: flex; align-items: flex-start; gap: 14px; }
+.ssl-icon { font-size: 28px; line-height: 1; flex-shrink: 0; }
+.ssl-title { font-family: var(--f-m); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.ssl-detail { font-size: 13.5px; color: var(--mute); }
+
+/* Domain card */
+.domain-card {}
+.domain-parts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.domain-part-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid var(--line-s);
+  font-size: 13.5px;
+}
+.domain-part-row:last-child { border-bottom: none; }
+.dp-label { font-family: var(--f-m); font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+.dp-val { font-family: var(--f-m); font-size: 13px; color: var(--text); word-break: break-all; text-align: right; max-width: 200px; }
+
+/* ── Breakdown panel ──────────────────────────────────── */
+.breakdown-panel { margin-bottom: 16px; }
+.breakdown-list { display: flex; flex-direction: column; gap: 8px; }
+
+.bd-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  transition: border-color .2s;
+}
+.bd-item.triggered { border-color: rgba(226,87,76,.35); background: rgba(226,87,76,.04); }
+.bd-item.ok        { border-color: rgba(73,197,187,.25); background: rgba(73,197,187,.03); }
+.bd-item.info      { border-color: rgba(232,179,57,.25); background: rgba(232,179,57,.03); }
+
+.bd-icon { font-size: 18px; flex-shrink: 0; width: 24px; text-align: center; }
+.bd-body { flex: 1; min-width: 0; }
+.bd-name { font-family: var(--f-m); font-size: 13px; font-weight: 600; }
+.bd-desc { font-size: 13px; color: var(--mute); margin-top: 2px; }
+.bd-score {
+  font-family: var(--f-m); font-size: 13px; font-weight: 600;
+  flex-shrink: 0; padding: 4px 8px; border: 1px solid var(--line);
+}
+.bd-item.triggered .bd-score { color: var(--red); border-color: rgba(226,87,76,.4); }
+.bd-item.ok        .bd-score { color: var(--teal); border-color: rgba(73,197,187,.4); }
+.bd-item.info      .bd-score { color: var(--amber); border-color: rgba(232,179,57,.4); }
+
+/* ── Quick tests ──────────────────────────────────────── */
+.quick-tests { margin-top: 32px; }
+.quick-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.quick-btn {
+  font-family: var(--f-m); font-size: 12px;
+  padding: 8px 14px;
+  background: none; border: 1px solid var(--line);
+  cursor: pointer; transition: border-color .15s, color .15s;
+  color: var(--mute);
+}
+.quick-btn:hover { border-color: var(--mute); color: var(--text); }
+.warn-btn { border-color: rgba(226,87,76,.35); color: var(--red); }
+.warn-btn:hover { border-color: var(--red); }
+.safe-btn { border-color: rgba(73,197,187,.35); color: var(--teal); }
+.safe-btn:hover { border-color: var(--teal); }

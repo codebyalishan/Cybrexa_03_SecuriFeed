@@ -1,0 +1,86 @@
+/* =========================================================
+   SecuriFeed — css/news.css (also covers game styles)
+   ========================================================= */
+
+/* ── News grid ────────────────────────────────────────── */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.news-loading { color: var(--dim); font-size: 14px; padding: 24px 0; }
+
+.news-card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 22px;
+  transition: border-color .15s;
+}
+.news-card:hover { border-color: var(--mute); }
+.news-card .nc-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--f-m); font-size: 11px; letter-spacing: .06em;
+  padding: 4px 8px; border: 1px solid; width: fit-content;
+}
+.nc-tag.phishing  { color: var(--red);    border-color: rgba(226,87,76,.4); }
+.nc-tag.breach    { color: var(--orange); border-color: rgba(232,129,59,.4); }
+.nc-tag.advisory  { color: var(--amber);  border-color: rgba(232,179,57,.4); }
+.nc-tag.malware   { color: var(--red);    border-color: rgba(226,87,76,.4); }
+.nc-tag.research  { color: var(--teal);   border-color: rgba(73,197,187,.4); }
+
+.news-card h3 { font-size: 16px; line-height: 1.35; }
+.news-card p  { font-size: 14px; color: var(--mute); flex: 1; }
+.nc-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px solid var(--line-s);
+  font-family: var(--f-m); font-size: 11px; color: var(--dim);
+}
+.nc-source { color: var(--teal); }
+
+/* ── Game ─────────────────────────────────────────────── */
+.game-panel { max-width: 680px; margin: 0 auto; }
+
+.game-header {
+  display: flex; justify-content: space-between;
+  font-family: var(--f-m); font-size: 13px; color: var(--mute);
+  margin-bottom: 20px;
+}
+.game-prompt {
+  font-size: 17px; margin-bottom: 20px;
+  font-family: var(--f-h); font-weight: 500;
+}
+.game-options { display: flex; flex-direction: column; gap: 10px; }
+
+.game-opt {
+  display: block; width: 100%; text-align: left;
+  background: var(--panel-2); border: 1px solid var(--line);
+  color: var(--text); font-family: var(--f-m); font-size: 13px;
+  padding: 14px 16px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+  word-break: break-all;
+}
+.game-opt:hover:not(:disabled) { border-color: var(--amber); }
+.game-opt.correct  { border-color: var(--teal); background: rgba(73,197,187,.08); color: var(--teal); }
+.game-opt.wrong    { border-color: var(--red);  background: rgba(226,87,76,.08);  color: var(--red); }
+.game-opt:disabled { cursor: not-allowed; }
+
+.game-feedback {
+  margin-top: 16px; padding: 14px 16px;
+  border: 1px solid var(--line); font-size: 14px; color: var(--mute);
+  background: var(--panel-2);
+}
+.game-feedback.correct-fb { border-color: rgba(73,197,187,.4); color: var(--teal); }
+.game-feedback.wrong-fb   { border-color: rgba(226,87,76,.4);  color: var(--red); }
+.game-feedback.hidden { display: none; }
+
+.next-btn {
+  margin-top: 14px;
+  font-family: var(--f-m); font-size: 13px;
+  padding: 10px 20px; background: none;
+  border: 1px solid var(--line); color: var(--mute);
+  cursor: pointer; transition: border-color .15s, color .15s;
+}
+.next-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+#game-start h2,
+#game-end h2  { font-size: 26px; }

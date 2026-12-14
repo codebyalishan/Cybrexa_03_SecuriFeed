@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecuriFeed — PhishDetect</title>
+<meta name="description" content="Phishing URL detector with real-time risk scoring, pattern analysis, and SSL check. Cybrexa Internship Project 03.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/analyzer.css">
+<link rel="stylesheet" href="css/news.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="9" stroke="#E8B339" stroke-width="1.2"/>
+        <line x1="10" y1="4" x2="10" y2="10" stroke="#E8B339" stroke-width="1.5" stroke-linecap="square"/>
+        <line x1="10" y1="13" x2="10" y2="15" stroke="#E2574C" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+      SecuriFeed
+    </div>
+    <div class="nav-right">
+      <span class="tag">CYBREXA PROJECT 03/04</span>
+      <a href="https://github.com/arslan4323600-alt/Cybrexa_03_SecuriFeed"
+         target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<!-- Tab navigation -->
+<nav class="tab-nav">
+  <div class="container tab-row">
+    <button class="tab-btn active" data-tab="analyzer">
+      <span class="tab-icon">⟨/⟩</span> URL Analyzer
+    </button>
+    <button class="tab-btn" data-tab="news">
+      <span class="tab-icon">◈</span> Threat Feed
+    </button>
+    <button class="tab-btn" data-tab="game">
+      <span class="tab-icon">▶</span> PhishGame
+    </button>
+    <button class="tab-btn" data-tab="learn">
+      <span class="tab-icon">≡</span> Learning Doc
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ══ TAB: ANALYZER ══════════════════════════════════════ -->
+  <div id="tab-analyzer" class="tab-content active">
+
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">module 01 // phishing detection</p>
+        <h1>URL Risk Analyzer</h1>
+        <p class="sub">Paste any URL — get a risk score, pattern breakdown, and SSL posture in seconds.</p>
+      </div>
+    </section>
+
+    <section class="section" id="analyzer-section">
+      <div class="container">
+
+        <!-- Input -->
+        <div class="url-input-wrap panel">
+          <span class="corner tl"></span><span class="corner br"></span>
+          <label class="eyebrow" for="url-input" style="display:block;margin-bottom:12px;">Target URL</label>
+          <div class="url-row">
+            <input type="text" id="url-input"
+                   placeholder="https://example.com/login"
+                   autocomplete="off" spellcheck="false">
+            <button id="analyze-btn" class="btn-primary">Analyze →</button>
+          </div>
+          <p class="input-hint mono">Analysis runs entirely in your browser. No URL is transmitted anywhere.</p>
+        </div>
+
+        <!-- Results (hidden until analysis) -->
+        <div id="results" class="results hidden">
+
+          <!-- Score + verdict -->
+          <div class="verdict-row">
+            <div class="panel score-card">
+              <span class="corner tl"></span>
+              <p class="eyebrow">risk score</p>
+              <div class="score-dial-wrap">
+                <svg class="score-dial" viewBox="0 0 120 120" width="120" height="120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#1A2129" stroke-width="10"/>
+                  <circle id="dial-arc" cx="60" cy="60" r="50" fill="none"
+                          stroke="#E2574C" stroke-width="10"
+                          stroke-dasharray="314" stroke-dashoffset="314"
+                          stroke-linecap="butt"
+                          transform="rotate(-90 60 60)"
+                          style="transition:stroke-dashoffset .6s ease,stroke .4s"/>
+                  <text id="dial-score" x="60" y="65" text-anchor="middle"
+                        font-family="'JetBrains Mono',monospace" font-size="26" font-weight="600"
+                        fill="#E8EDF3">0</text>
+                </svg>
+              </div>
+              <p class="verdict-label" id="verdict-label">—</p>
+            </div>
+
+            <div class="panel ssl-card">
+              <span class="corner tl"></span>
+              <p class="eyebrow">ssl / protocol</p>
+              <div class="ssl-status" id="ssl-status">
+                <span class="ssl-icon" id="ssl-icon">—</span>
+                <div>
+                  <p class="ssl-title" id="ssl-title">—</p>
+                  <p class="ssl-detail" id="ssl-detail">—</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel domain-card">
+              <span class="corner tl"></span>
+              <p class="eyebrow">domain parsed</p>
+              <div class="domain-parts" id="domain-parts"></div>
+            </div>
+          </div>
+
+          <!-- Pattern breakdown -->
+          <div class="panel breakdown-panel">
+            <span class="corner tl"></span><span class="corner br"></span>
+            <p class="eyebrow" style="margin-bottom:16px;">detection breakdown</p>
+            <div id="breakdown-list" class="breakdown-list"></div>
+          </div>
+
+          <!-- Test another -->
+          <div style="text-align:center; margin-top:12px;">
+            <button id="reset-btn" class="btn-outline">← Analyze Another URL</button>
+          </div>
+        </div>
+
+        <!-- Quick test URLs -->
+        <div class="quick-tests" id="quick-tests">
+          <p class="eyebrow" style="margin-bottom:12px;">quick test samples</p>
+          <div class="quick-grid">
+            <button class="quick-btn safe-btn" data-url="https://www.google.com">google.com</button>
+            <button class="quick-btn safe-btn" data-url="https://github.com/login">github.com/login</button>
+            <button class="quick-btn warn-btn" data-url="http://paypa1.com/secure/login?verify=true">paypa1.com (typo)</button>
+            <button class="quick-btn warn-btn" data-url="http://192.168.1.1/bank/login">IP address URL</button>
+            <button class="quick-btn warn-btn" data-url="http://secure-paypal-account-verify.tk/login">suspicious TLD</button>
+            <button class="quick-btn warn-btn" data-url="https://netflix.com.secure-login.xyz/account/verify">lookalike domain</button>
+            <button class="quick-btn warn-btn" data-url="http://login-amazon-update.ml/signin/password">multiple flags</button>
+            <button class="quick-btn safe-btn" data-url="https://linkedin.com/in/profile">linkedin.com</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ TAB: NEWS FEED ═════════════════════════════════════ -->
+  <div id="tab-news" class="tab-content hidden">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">module 02 // threat intelligence</p>
+        <h1>Threat Feed</h1>
+        <p class="sub">Latest cybersecurity headlines — phishing campaigns, breach disclosures, and advisories.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div id="news-grid" class="news-grid">
+          <div class="news-loading mono">Loading feed…</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ TAB: GAME ══════════════════════════════════════════ -->
+  <div id="tab-game" class="tab-content hidden">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">module 03 // training</p>
+        <h1>PhishGame</h1>
+        <p class="sub">Can you spot the phishing URL? 10 rounds — train your eye for real attacks.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="panel game-panel">
+          <span class="corner tl"></span><span class="corner br"></span>
+
+          <!-- Start screen -->
+          <div id="game-start">
+            <h2 style="margin-bottom:10px;">Ready?</h2>
+            <p style="color:var(--mute);margin-bottom:24px;">
+              Each round shows two URLs. Pick the phishing one.
+              10 rounds total. No time limit.
+            </p>
+            <button id="start-btn" class="btn-primary">Start Game →</button>
+          </div>
+
+          <!-- Game screen -->
+          <div id="game-round" class="hidden">
+            <div class="game-header">
+              <span class="mono" id="round-counter">Round 1 / 10</span>
+              <span class="mono" id="score-counter">Score: 0</span>
+            </div>
+            <p class="game-prompt">Which URL is the <span class="red-text">PHISHING</span> link?</p>
+            <div class="game-options" id="game-options"></div>
+            <div class="game-feedback hidden" id="game-feedback"></div>
+          </div>
+
+          <!-- End screen -->
+          <div id="game-end" class="hidden">
+            <p class="eyebrow">result</p>
+            <h2 id="end-title" style="margin:10px 0 6px;">—</h2>
+            <p class="mono" id="end-score" style="color:var(--amber);font-size:22px;margin-bottom:16px;">—</p>
+            <p id="end-message" style="color:var(--mute);margin-bottom:24px;">—</p>
+            <button id="replay-btn" class="btn-primary">Play Again →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══ TAB: LEARNING DOC ══════════════════════════════════ -->
+  <div id="tab-learn" class="tab-content hidden">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">module 04 // learning doc</p>
+        <h1>Phishing Detection Guide</h1>
+        <p class="sub">How to identify phishing URLs — patterns, techniques, and real examples.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container learn-doc">
+
+        <div class="panel learn-section">
+          <span class="corner tl"></span>
+          <h2>What is URL Phishing?</h2>
+          <p>Phishing is the practice of using deceptive URLs to trick users into believing they are visiting a legitimate website. Attackers clone the visual design of trusted services and use URLs designed to look authentic at a quick glance. The goal is to steal credentials, payment data, or install malware.</p>
+          <p>The URL is often the only technical signal a non-expert has before clicking. Learning to read URLs critically is one of the highest-value security skills.</p>
+        </div>
+
+        <div class="panel learn-section">
+          <span class="corner tl"></span>
+          <h2>Pattern 1 — Typosquatting</h2>
+          <p>Attackers register domains that look like popular brands with small character substitutions — <code>paypa1.com</code> instead of <code>paypal.com</code>, or <code>arnazon.com</code> instead of <code>amazon.com</code>.</p>
+          <p><strong>How to spot it:</strong> Read the domain carefully, character by character. The number <code>1</code> is frequently substituted for the letter <code>l</code>, and <code>rn</code> can look like <code>m</code>.</p>
+          <div class="example-block">
+            <span class="ex-bad">http://paypa<u>1</u>.com/secure</span> ← phishing<br>
+            <span class="ex-good">https://paypal.com/</span> ← legitimate
+          </div>
+        </div>
+
+        <div class="panel learn-section">
+          <span class="corner tl"></span>
+          <h2>Pattern 2 — IP Address URLs</h2>
+          <p>Legitimate services never use raw IP addresses like <code>http://192.168.1.100/bank/login</code> as their main URL. When you see an IP where a domain name should be, treat it as a serious red flag.</p>
+          <div class="example-block">
+            <span class="ex-bad">http://185.220.101.45/paypal/signin</span> ← phishing<br>
+            <span class="ex-good">https://paypal.com/signin</span> ← legitimate
+          </div>
+        </div>
+
+        <div class="panel learn-section">
+          <span class="corner tl"></span>
+          <h2>Pattern 3 — Suspicious TLDs</h2>
+          <p>Free or ultra-cheap top-level domains like <code>.tk</code>, <code>.ml</code>, <code>.ga</code>, <code>.cf</code>, <code>.gq</code>, <code>.xyz</code>, and <code>.top</code> are disproportionately used in phishing campaigns because they can be registered for free.</p>
+          <div class="example-block">
+            <span class="ex-bad">http://secure-login.tk/verify</span> ← suspicious<br>
+            <span class="ex-good">https://secure.bank.com/login</span> ← legitimate
+          </div>
+        </div>
+
+        <div class="panel learn-section">
+          <span class="corner tl"></span>
+          <h2>Pattern 4 — Subdomain Abuse</h2>
+          <p>Attackers put the brand name in a <em>subdomain</em>, not the actual domain. In <code>paypal.secure-login.com</code>, the real domain is <code>secure-login.com</code> — PayPal has nothing to do with it. Always read from the right of the domain, not the left.</p>
+          <div class="example-block">
+            <span class="ex-bad">http://paypal.secure-login.xyz/account</span> ← phishing<br>
+            <span class="ex-good">https://paypal.com/account</span> ← legitimate
+          </div>
+        </div>
+
+        <div class="panel learn-section">
+          <span class="corner tl"></span>
+          <h2>Pattern 5 — HTTP vs HTTPS</h2>
+          <p>Any page that asks for credentials or personal information must use HTTPS. An HTTP login page has no encryption — credentials are transmitted in plain text. HTTPS alone does not mean a site is safe, but HTTP is an immediate disqualifier for trust.</p>
+          <p>Additionally, browser certificate warnings (self-signed or expired certificates) mean you cannot verify who actually runs the site.</p>
+        </div>
+
+        <div class="panel learn-section">
+          <span class="corner tl"></span>
+          <h2>Quick Reference — Red Flags</h2>
+          <div class="ref-grid">
+            <div class="ref-item red-flag">IP address as domain</div>
+            <div class="ref-item red-flag">HTTP on a login page</div>
+            <div class="ref-item red-flag">Brand name in subdomain only</div>
+            <div class="ref-item red-flag">Suspicious TLD (.tk .ml .xyz)</div>
+            <div class="ref-item red-flag">Misspelled brand name</div>
+            <div class="ref-item red-flag">@ symbol in URL</div>
+            <div class="ref-item red-flag">Excessive hyphens in domain</div>
+            <div class="ref-item red-flag">URL shortener hiding destination</div>
+            <div class="ref-item red-flag">Keywords: verify, secure, update</div>
+            <div class="ref-item red-flag">Encoded characters in domain</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>SecuriFeed — Cybrexa Internship 03/04 · Built by Ali Shan</span>
+    <div class="footer-links">
+      <a href="https://github.com/arslan4323600-alt/Cybrexa_03_SecuriFeed"
+         target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://arslan4323600-alt.github.io/Cybrexa_01_SecureProfile/"
+         target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/analyzer.js"></script>
+<script src="js/news-feed.js"></script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

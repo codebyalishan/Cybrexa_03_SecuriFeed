@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Large-Scale Phishing Campaign Targets Microsoft 365 Users via QR Codes",
+    "summary": "Researchers identified a campaign distributing QR codes in email attachments that redirect victims to credential-harvesting pages bypassing traditional URL filters.",
+    "category": "phishing",
+    "source": "Threat Intelligence Bulletin",
+    "date": "2026-07-01"
+  },
+  {
+    "title": "Credential Breach Exposes 14 Million Records from Retail Platform",
+    "summary": "A database misconfiguration left customer names, emails, and hashed passwords publicly accessible for an estimated 11 days before discovery and disclosure.",
+    "category": "breach",
+    "source": "Security Disclosure Feed",
+    "date": "2026-06-28"
+  },
+  {
+    "title": "CISA Issues Advisory on Active Exploitation of VPN Gateway Vulnerability",
+    "summary": "Federal agencies warned that threat actors are actively exploiting an unauthenticated remote code execution flaw in widely deployed enterprise VPN hardware.",
+    "category": "advisory",
+    "source": "CISA Advisories",
+    "date": "2026-06-25"
+  },
+  {
+    "title": "New Infostealer Variant Evades Endpoint Detection via Process Hollowing",
+    "summary": "A newly observed malware family injects into legitimate Windows processes using process hollowing, allowing credential and browser data theft without triggering AV signatures.",
+    "category": "malware",
+    "source": "Malware Research Lab",
+    "date": "2026-06-22"
+  },
+  {
+    "title": "Google Project Zero Reports Record Low Exploit Disclosure Times",
+    "summary": "The annual review showed median time-to-patch dropped to 17 days across major vendors, with 95% of critical vulnerabilities addressed within the 90-day disclosure window.",
+    "category": "research",
+    "source": "Project Zero Blog",
+    "date": "2026-06-20"
+  },
+  {
+    "title": "SMS Phishing (Smishing) Wave Impersonates National Bank Fraud Alerts",
+    "summary": "Consumers across three countries reported SMS messages mimicking bank fraud warnings, directing them to typosquatted domains designed to harvest banking credentials.",
+    "category": "phishing",
+    "source": "Financial Sector CERT",
+    "date": "2026-06-18"
+  },
+  {
+    "title": "Healthcare Provider Breach Compromises Patient Records Following Ransomware Attack",
+    "summary": "A regional hospital network confirmed attackers exfiltrated patient data before deploying ransomware, affecting approximately 800,000 individuals.",
+    "category": "breach",
+    "source": "Health-ISAC",
+    "date": "2026-06-15"
+  },
+  {
+    "title": "NIST Releases Updated Password Guidance: Bans Complexity Rules, Mandates Breach Checks",
+    "summary": "Updated guidelines recommend organizations stop mandating mixed-character complexity requirements and instead enforce minimum length and breach-database checks.",
+    "category": "advisory",
+    "source": "NIST SP 800-63B",
+    "date": "2026-06-12"
+  },
+  {
+    "title": "Supply Chain Attack Targets Open-Source npm Package with 2M Weekly Downloads",
+    "summary": "A compromised maintainer account was used to push a malicious version of a popular utility package, executing a reverse shell on developer machines at install time.",
+    "category": "malware",
+    "source": "Open Source Security Foundation",
+    "date": "2026-06-10"
+  },
+  {
+    "title": "Browser-in-the-Browser (BitB) Phishing Technique Sees Renewed Surge",
+    "summary": "Attackers are again using fake browser window overlays inside legitimate pages to simulate OAuth pop-ups, bypassing user awareness of domain-based trust signals.",
+    "category": "phishing",
+    "source": "Browser Security Research",
+    "date": "2026-06-07"
+  },
+  {
+    "title": "Researchers Demonstrate AI-Assisted Phishing Email Generation at Scale",
+    "summary": "A study showed LLM-generated spear-phishing emails achieved a 37% click rate in controlled tests — significantly higher than manually crafted equivalents.",
+    "category": "research",
+    "source": "Applied AI Security Lab",
+    "date": "2026-06-04"
+  },
+  {
+    "title": "CVE-2026-3201: Critical Authentication Bypass in Widely Used SSO Library",
+    "summary": "A logic flaw in token validation allows an attacker to forge authentication assertions without a valid private key, affecting all versions prior to the patched release.",
+    "category": "advisory",
+    "source": "National Vulnerability Database",
+    "date": "2026-06-01"
+  }
+]
